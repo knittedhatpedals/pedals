@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="../style.css">
+    <title>knitted hat pedals</title>
+</head>
+<body>
+    <div class="main">
+        <!-- Main website -->
+        <div class="main-body">
+            <div class="block-navigation">
+
+                <a href="https://knittedhatpedals.github.io/pedals/">
+                    <img width="200px" height="auto" src="../media/knittedhatlogo_web.png" alt="Home page">
+                </a>
+
+                <div>
+                    <h2>Schematics</h2>
+                    <h3>Booster</h3>
+                    <h3>Chorus</h3>
+                    <h3>Compressor</h3>
+                    <h3>Delay</h3>
+                    <h3>Distortion</h3>
+                    <h3>Equalizer</h3>
+                    <h3>Flanger</h3>
+                    <h3>Fuzz</h3>
+                    <ul>
+                        <li class="li2"><a href="../pedals/fuzzface.html">Fuzz face</a></li>  
+                    </ul>
+                    <h3>Overdrive</h3>
+                    <h3>Reverb</h3>
+                    <h3>Autowah</h3>
+                    <h3>Other stuff</h3>
+                </div>
+
+            </div>
+
+            <div class="block-main">
+                <p class="hiden-text">Schematics/Fuzz/Fuzz face</p>
+                <p>Hello everyone! Today I’ll explain how the Fuzz Face circuit works!</p>
+                <img class="image1" width="650px" src="../media/schematics/fuzzface/fuzzface2.jpg">
+                <p>The Fuzz Face is a truly legendary circuit, yet it is very simple to understand, let’s take a look at the circuit itself.</p>
+                <img class="image1" width="650px" src="../media/schematics/fuzzface/fuzzface.jpg">
+                <h2>Components for this circuit</h2>
+                <ul>
+                    <li>2x Transistors BC547</li>
+                    <li>1x Resistor 33 K</li>
+                    <li>1x Resistor 100 K</li>
+                    <li>1x Resistor 330</li>
+                    <li>1x Resistor 8.2 K</li>
+                    <li>1x Capacitor 0.01 uF</li>
+                    <li>1x Electrolytic Capacitor 2.2 uF</li>
+                    <li>1x Electrolytic Capacitor 20 uF</li>
+                    <li>1x Potentiometer A500K (Volume)</li>
+                    <li>1x Potentiometer B1K (Fuzz)</li>
+                </ul>
+                <h2>Let’s look at how this is fuzz actually works</h2>
+                
+                <p>This circuit is a classic Fuzz Face, powered by a single 9V supply and built using two BC547 silicon transistors. It operates on the principle of cascaded amplification with strong feedback, which creates its characteristic "dirty" sound. The signal from the guitar goes to the base of the first transistor, Q1, which operates in amplification mode.</p>
+            
+                <p>You have probably already noticed that the signal from the input does not go directly to the circuit's output, which raises a logical question: where does the distorted sound come from? It is simple! The guitar signal does not go straight to the output; instead, we use it to turn the transistor on and off. As the transistor turns on and off, the voltage at its collector fluctuates (rises and falls). When the transistor is off, there is nowhere for the current to go, so the voltage at the collector stays high. When the transistor turns on, current flows to ground, and the voltage at the collector drops. Because the transistor is constantly turning on and off, an alternating voltage appears at the collector! This alternating signal is our future amplified sound. The guitar signal is very weak, so we use it only to control the current flowing through the transistor. Just keep in mind that a transistor is not a toggle switch that simply snaps on and off: how much it opens depends on the amplitude of the signal at its base.</p>
+
+                <p>Next, the amplified signal from the collector of the first transistor goes to the base of the second one, where it is amplified once again. Unlike the first stage, the emitter of the second transistor is not connected directly to ground, but through a 1 kΩ potentiometer, RV1, which acts as the Fuzz control. A 20 μF capacitor, C2, is connected from the wiper of this potentiometer to ground. What is it needed for here? The direct current (DC) must pass strictly through the potentiometer's resistance so that the transistors operate in a stable mode and their bias is not disrupted. Capacitor C2 blocks direct current, so it does not interfere with the circuit's DC operating point.</p>
+
+                <p>However, for an alternating (AC) audio signal, the capacitor acts as a short to ground. When we turn the Fuzz knob all the way up, capacitor C2 connects the emitter of the second transistor straight to ground for AC signals, bypassing the 1 kΩ resistor. This dramatically increases the gain of the second stage and simultaneously disables the negative feedback, causing the transistor to clip heavily. When we turn down the Fuzz knob, the capacitor stops shunting the resistance, the gain drops, and the sound becomes cleaner.</p>
+
+                <p>Between the base of the first transistor and the emitter of the second transistor, we see a 100 kΩ resistor, R4. It creates negative feedback: this resistor stabilizes the operation of both transistors, preventing the circuit from going out of control, and shapes that smooth distortion character.
+                    It seems our amplified signal is ready. Can we send it to the output now? Not yet! Our signal still contains a DC component, which needs to be blocked by capacitor C3. Add a volume potentiometer, and now we can send the signal to the output jack.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
